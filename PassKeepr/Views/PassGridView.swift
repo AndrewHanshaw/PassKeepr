@@ -252,6 +252,13 @@ struct PassGridView: View {
                     passSigner.isDataLoaded = false // Reset for next share
                 }
             }
+            .onChange(of: passSigner.uploadError) { _, newValue in
+                guard let error = newValue else { return }
+                if signingPassID != nil {
+                    presentShareError(error.localizedMessage)
+                }
+                passSigner.uploadError = nil
+            }
         } // ZStack
         .onGeometryChange(for: CGSize.self) { proxy in
             proxy.size

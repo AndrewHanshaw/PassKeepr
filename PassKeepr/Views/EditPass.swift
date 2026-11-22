@@ -274,12 +274,12 @@ struct EditPass: View {
                 print(passSigner.isDataLoaded)
             }
         }
-        .onChange(of: passSigner.uploadErrorMessage) {
-            if let message = passSigner.uploadErrorMessage {
-                alertMessage = message
+        .onChange(of: passSigner.uploadError) {
+            if let error = passSigner.uploadError {
+                alertMessage = error.localizedMessage
                 showAlert = true
                 hasEditPassButtonBeenPressed = false
-                passSigner.uploadErrorMessage = nil
+                passSigner.uploadError = nil
             }
         }
         .alert(isPresented: $showAlert) {
@@ -524,6 +524,25 @@ private struct InlineTitleTextField: UIViewRepresentable {
 
         func textFieldDidEndEditing(_: UITextField) {
             onCommit()
+        }
+    }
+}
+
+extension SigningError {
+    var localizedMessage: String {
+        switch self {
+        case let .network(description):
+            String(localized: "Could not reach the signing server: \(description)")
+        case .emptyResponse:
+            String(localized: "The signing server returned an empty response.")
+        case let .rateLimited(seconds?) where seconds > 0:
+            String(localized: "Signing unavailable. Try again in \(seconds) seconds.")
+        case .rateLimited:
+            String(localized: "Signing unavailable. Try again in a moment.")
+        case let .rejected(code?):
+            String(localized: "The signing server rejected the request (Status code \(code)).")
+        case .rejected(nil):
+            String(localized: "The signing server rejected the request (Unknown error).")
         }
     }
 }

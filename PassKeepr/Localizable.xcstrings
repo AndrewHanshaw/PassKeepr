@@ -330,6 +330,16 @@
         }
       }
     },
+    "Could not reach the signing server: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось связаться с сервером подписи: %@"
+          }
+        }
+      }
+    },
     "Coupon Pass" : {
       "localizations" : {
         "ru" : {
@@ -1140,6 +1150,68 @@
         }
       }
     },
+    "Signing unavailable. Try again in %lld seconds." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Signing unavailable. Try again in %lld second."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Signing unavailable. Try again in %lld seconds."
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Подписание недоступно. Повторите попытку через %lld секунды."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Подписание недоступно. Повторите попытку через %lld секунд."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Подписание недоступно. Повторите попытку через %lld секунду."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Подписание недоступно. Повторите попытку через %lld секунды."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Signing unavailable. Try again in a moment." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписание недоступно. Повторите попытку чуть позже."
+          }
+        }
+      }
+    },
     "Signing..." : {
       "localizations" : {
         "ru" : {
@@ -1246,6 +1318,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Группа карт используется для разделения карт после добавления в Wallet."
+          }
+        }
+      }
+    },
+    "The signing server rejected the request (Status code %lld)." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер подписи отклонил запрос (код состояния %lld)."
+          }
+        }
+      }
+    },
+    "The signing server rejected the request (Unknown error)." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер подписи отклонил запрос (неизвестная ошибка)."
+          }
+        }
+      }
+    },
+    "The signing server returned an empty response." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер подписи вернул пустой ответ."
           }
         }
       }

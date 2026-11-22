@@ -3,7 +3,7 @@ import Foundation
 public class pkPassSigner: NSObject, ObservableObject, URLSessionDelegate {
     @Published public var isDataLoaded: Bool = false
     @Published public var fileURL: URL? = nil
-    @Published public var uploadErrorMessage: String? = nil
+    @Published public var uploadError: SigningError? = nil
 
     override public init() {
         super.init()
@@ -49,6 +49,10 @@ public class pkPassSigner: NSObject, ObservableObject, URLSessionDelegate {
             let task = session.dataTask(with: request) { data, response, error in
                 if let error = error {
                     print("Error: \(error.localizedDescription)")
+                    DispatchQueue.main.async {
+                        self.isDataLoaded = false
+                        self.uploadError = .network(description: error.localizedDescription)
+                    }
                     return
                 }
 
@@ -77,14 +81,27 @@ public class pkPassSigner: NSObject, ObservableObject, URLSessionDelegate {
                                 self.isDataLoaded = false
                             }
                         }
+                    } else {
+                        DispatchQueue.main.async {
+                            self.isDataLoaded = false
+                            self.uploadError = .emptyResponse
+                        }
                     }
                 } else {
-                    let statusCode = (response as? HTTPURLResponse)?.statusCode
-                    let statusDescription = statusCode.map { "Status code \($0)" } ?? "Unknown error"
+                    let httpResponse = response as? HTTPURLResponse
+                    let statusCode = httpResponse?.statusCode
                     print("Upload failed with response: \(String(describing: response))")
+
+                    let signingError: SigningError
+                    if statusCode == 429 {
+                        signingError = .rateLimited(retryAfterSeconds: httpResponse.flatMap(Self.retryAfterSeconds(from:)))
+                    } else {
+                        signingError = .rejected(statusCode: statusCode)
+                    }
+
                     DispatchQueue.main.async {
                         self.isDataLoaded = false
-                        self.uploadErrorMessage = "The signing server rejected the request (\(statusDescription))."
+                        self.uploadError = signingError
                     }
                 }
             }
@@ -96,6 +113,24 @@ public class pkPassSigner: NSObject, ObservableObject, URLSessionDelegate {
             }
         }
         print("waiting for pass to be signed, isDataLoaded = false")
+    }
+
+    // Parses a `Retry-After` header, which is either a number of seconds or an HTTP date.
+    private static func retryAfterSeconds(from response: HTTPURLResponse) -> Int? {
+        guard let value = response.value(forHTTPHeaderField: "Retry-After")?.trimmingCharacters(in: .whitespaces) else {
+            return nil
+        }
+        if let seconds = Int(value), seconds >= 0 {
+            return seconds
+        }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(identifier: "GMT")
+        formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+        if let date = formatter.date(from: value) {
+            return max(0, Int(date.timeIntervalSinceNow.rounded(.up)))
+        }
+        return nil
     }
 
     // Trust the self-signed certificate
