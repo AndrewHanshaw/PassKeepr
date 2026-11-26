@@ -294,8 +294,11 @@ struct EditPass: View {
         isEditingTitle = false
     }
 
+    // `PassObject.defaultDescription` is an English sentinel that's stored with the pass (and written to pass.json)
+    // so it is only localized for display here.
     private var displayedTitle: String {
-        isNewPass && tempObject.description == PassObject.defaultDescription ? "New Pass" : tempObject.description
+        guard tempObject.description == PassObject.defaultDescription else { return tempObject.description }
+        return isNewPass ? String(localized: "New Pass") : String(localized: "PassKeepr Pass")
     }
 
     @ViewBuilder

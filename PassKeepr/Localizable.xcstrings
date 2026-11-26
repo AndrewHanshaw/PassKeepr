@@ -770,6 +770,16 @@
         }
       }
     },
+    "New Pass" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая карта"
+          }
+        }
+      }
+    },
     "Next" : {
       "localizations" : {
         "ru" : {
@@ -866,6 +876,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PassKeepr"
+          }
+        }
+      }
+    },
+    "PassKeepr Pass" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта PassKeepr"
           }
         }
       }
