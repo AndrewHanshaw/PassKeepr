@@ -535,6 +535,8 @@ extension SigningError {
             String(localized: "Could not reach the signing server: \(description)")
         case .emptyResponse:
             String(localized: "The signing server returned an empty response.")
+        case .writeFailed:
+            String(localized: "The signed pass could not be saved.")
         case let .rateLimited(seconds?) where seconds > 0:
             String(localized: "Signing unavailable. Try again in \(seconds) seconds.")
         case .rateLimited:

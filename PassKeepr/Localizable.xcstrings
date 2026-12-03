@@ -1322,6 +1322,16 @@
         }
       }
     },
+    "The signed pass could not be saved." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить подписанную карту."
+          }
+        }
+      }
+    },
     "The signing server rejected the request (Status code %lld)." : {
       "localizations" : {
         "ru" : {

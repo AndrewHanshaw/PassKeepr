@@ -79,6 +79,7 @@ public class pkPassSigner: NSObject, ObservableObject, URLSessionDelegate {
                             print("Error saving file: \(error)")
                             DispatchQueue.main.async {
                                 self.isDataLoaded = false
+                                self.uploadError = .writeFailed
                             }
                         }
                     } else {
