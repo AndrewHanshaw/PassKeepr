@@ -10,6 +10,26 @@
     "%lld" : {
 
     },
+    "1D Barcode" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1D штрихкод"
+          }
+        }
+      }
+    },
+    "2D Barcode" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2D штрихкод"
+          }
+        }
+      }
+    },
     "About PassKeepr" : {
       "localizations" : {
         "ru" : {
@@ -310,6 +330,36 @@
         }
       }
     },
+    "Code 39 barcodes may contain 0-9, A-Z, spaces, and the following special characters: - . $ / + %" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды Code 39 могут содержать 0-9, A-Z, пробелы и следующие специальные символы: - . $ / + %"
+          }
+        }
+      }
+    },
+    "Code 93 barcodes may contain 0-9, A-Z, spaces, and the following special characters: - . $ / + %" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды Code 93 могут содержать 0-9, A-Z, пробелы и следующие специальные символы: - . $ / + %"
+          }
+        }
+      }
+    },
+    "Code 128 barcodes may contain any standard ASCII character" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды Code 128 могут содержать любые стандартные символы ASCII"
+          }
+        }
+      }
+    },
     "Company" : {
       "localizations" : {
         "ru" : {
@@ -470,12 +520,42 @@
         }
       }
     },
+    "EAN-8 barcodes must contain exactly 8 digits" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды EAN-8 должны содержать ровно 8 цифр"
+          }
+        }
+      }
+    },
+    "EAN-13 barcodes must contain exactly 13 digits" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды EAN-13 должны содержать ровно 13 цифр"
+          }
+        }
+      }
+    },
     "Email" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Email"
+          }
+        }
+      }
+    },
+    "Emoji" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эмодзи"
           }
         }
       }
@@ -680,6 +760,16 @@
         }
       }
     },
+    "ITF (Interleaved 2 of 5, including ITF-14) barcodes must contain an even number of digits, from 2 to 26" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды ITF (Interleaved 2 of 5, включая ITF-14) должны содержать чётное количество цифр, от 2 до 26"
+          }
+        }
+      }
+    },
     "Label" : {
       "localizations" : {
         "ru" : {
@@ -820,6 +910,16 @@
         }
       }
     },
+    "None" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "ru" : {
@@ -900,12 +1000,32 @@
         }
       }
     },
+    "PDF-417 barcodes may contain any standard ASCII character" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды PDF-417 могут содержать любые стандартные символы ASCII"
+          }
+        }
+      }
+    },
     "Phone" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Телефон"
+          }
+        }
+      }
+    },
+    "Photo" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото"
           }
         }
       }
@@ -936,6 +1056,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Основное поле"
+          }
+        }
+      }
+    },
+    "QR Code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-код"
           }
         }
       }
@@ -1262,12 +1392,32 @@
         }
       }
     },
+    "Standard" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стандартный"
+          }
+        }
+      }
+    },
     "Strip Image" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Изображение-баннер"
+          }
+        }
+      }
+    },
+    "Symbol" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Символ"
           }
         }
       }
@@ -1438,6 +1588,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тип"
+          }
+        }
+      }
+    },
+    "Unicode" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unicode"
+          }
+        }
+      }
+    },
+    "UPC-A barcodes must contain exactly 12 digits" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды UPC-A должны содержать ровно 12 цифр"
+          }
+        }
+      }
+    },
+    "UPC-E barcodes must contain exactly 6 digits" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Штрихкоды UPC-E должны содержать ровно 6 цифр"
           }
         }
       }
