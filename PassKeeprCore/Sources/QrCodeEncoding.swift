@@ -1,6 +1,6 @@
 import Foundation
 
-public enum QrCodeEncoding: Codable, CustomStringConvertible, CaseIterable {
+public enum QrCodeEncoding: Codable, CaseIterable {
     case ascii
     case utf8
     case unicode
@@ -29,13 +29,5 @@ public enum QrCodeEncoding: Codable, CustomStringConvertible, CaseIterable {
         if string.data(using: .ascii) != nil { return .ascii }
         if string.data(using: .utf8) != nil { return .utf8 }
         return .unicode
-    }
-
-    public var description: String {
-        switch self {
-        case .ascii: return "ASCII"
-        case .utf8: return "UTF-8"
-        case .unicode: return "Unicode"
-        }
     }
 }

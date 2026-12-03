@@ -89,6 +89,7 @@
           "children": [
             { "path": "iOS27Helpers.swift", "target-membership": [ "PassKeepr/compile-sources" ] },
             { "path": "BarcodeType+UI.swift", "target-membership": [ "PassKeepr/compile-sources" ] },
+            { "path": "EnumDisplayNames.swift", "target-membership": [ "PassKeepr/compile-sources" ] },
             { "path": "iOS18Helpers.swift", "target-membership": [ "PassKeepr/compile-sources" ] },
             { "path": "CameraImagePicker.swift", "target-membership": [ "PassKeepr/compile-sources" ] },
             { "path": "SwiftyCropConfiguration+AppStyle.swift", "target-membership": [ "PassKeepr/compile-sources" ] },

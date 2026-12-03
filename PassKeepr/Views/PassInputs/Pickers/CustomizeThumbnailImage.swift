@@ -207,7 +207,7 @@ struct CustomizeThumbnailImage: View {
         VStack(spacing: 20) {
             Picker("Thumbnail type", selection: $tempThumbnailImageType) {
                 ForEach(ImageType.allCases, id: \.self) { type in
-                    Text(String(describing: type))
+                    Text(type.localizedName)
                 }
             }
             .pickerStyle(.segmented)

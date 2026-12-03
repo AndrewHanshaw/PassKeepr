@@ -198,7 +198,7 @@ struct CustomizeLogoImage: View {
         VStack(spacing: 20) {
             Picker("Logo type", selection: $tempLogoImageType) {
                 ForEach(ImageType.allCases, id: \.self) { type in
-                    Text(String(describing: type))
+                    Text(type.localizedName)
                 }
             }
             .pickerStyle(.segmented)

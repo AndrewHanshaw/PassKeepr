@@ -43,7 +43,7 @@ struct ScannerView: View {
                     if tempScanData.isEmpty || (tempScanBarcodeType == nil) {
                         return "Tap a highlighted barcode to select it"
                     } else {
-                        if let symbologyDescription = tempScanBarcodeType?.description {
+                        if let symbologyDescription = tempScanBarcodeType?.localizedName {
                             return "\(tempScanData)\n\(symbologyDescription)"
                         } else {
                             return "-"

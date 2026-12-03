@@ -231,7 +231,7 @@ struct CustomizeQrCode: View {
                 Spacer()
                 Picker("QR Code Type", selection: $tempQrCodeType) {
                     ForEach(QrCodeType.allCases, id: \.self) { type in
-                        Text(String(describing: type))
+                        Text(type.localizedName)
                     }
                 }
                 .accentColor(.secondary)
@@ -285,7 +285,7 @@ struct CustomizeQrCode: View {
                     Spacer()
                     Picker("Encoding", selection: $tempQrCodeEncoding) {
                         ForEach(QrCodeEncoding.allCases, id: \.self) { encoding in
-                            Text(String(describing: encoding))
+                            Text(encoding.localizedName)
                                 .selectionDisabled(!encoding.isCompatible(with: currentQrString))
                         }
                     }

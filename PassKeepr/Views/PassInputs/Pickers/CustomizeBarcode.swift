@@ -49,7 +49,7 @@ struct CustomizeBarcode: View {
         .alert(item: $activeAlert) { alert in
             switch alert {
             case .barcodeInfoAlert:
-                return Alert(title: Text(String(describing: tempBarcodeType)),
+                return Alert(title: Text(tempBarcodeType.localizedName),
                              message: Text(tempBarcodeType.info()),
                              dismissButton: .default(Text("OK")))
             case .invalidBarcodeAlert:
@@ -289,14 +289,14 @@ struct CustomizeBarcode: View {
                     Menu {
                         ForEach(BarcodeType.allCases, id: \.self) { type in
                             if type != BarcodeType.qr && type != BarcodeType.none {
-                                Button(String(describing: type)) {
+                                Button(type.localizedName) {
                                     tempBarcodeType = type
                                 }
                             }
                         }
                     } label: {
                         HStack(spacing: 4) {
-                            Text(String(describing: tempBarcodeType))
+                            Text(tempBarcodeType.localizedName)
                             Image(systemName: "chevron.up.chevron.down")
                                 .font(.system(size: 13, weight: .medium))
                         }

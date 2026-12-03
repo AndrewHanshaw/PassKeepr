@@ -1,6 +1,6 @@
 import Foundation
 
-public enum BarcodeType: Codable, CustomStringConvertible, Identifiable, CaseIterable {
+public enum BarcodeType: Codable, Identifiable, CaseIterable {
     case none
     case code128 // natively supported by PassKit
     case code93
@@ -12,22 +12,6 @@ public enum BarcodeType: Codable, CustomStringConvertible, Identifiable, CaseIte
     case itf
     case pdf417 // natively supported by PassKit
     case qr
-
-    public var description: String {
-        switch self {
-        case .none: return "None"
-        case .code128: return "Code 128"
-        case .code93: return "Code 93"
-        case .code39: return "Code 39"
-        case .upce: return "UPC-E"
-        case .upca: return "UPC-A"
-        case .ean13: return "EAN-13"
-        case .ean8: return "EAN-8"
-        case .itf: return "ITF (or I2of5)"
-        case .pdf417: return "PDF417"
-        case .qr: return "QR Code"
-        }
-    }
 
     public var id: Self { self }
 
@@ -81,22 +65,6 @@ public enum BarcodeType: Codable, CustomStringConvertible, Identifiable, CaseIte
             return false
         default:
             return true
-        }
-    }
-
-    public func toBarcodeCategory() -> BarcodeCategory {
-        switch self {
-        case .none: return BarcodeCategory.none
-        case .code128: return BarcodeCategory.oneDimensional
-        case .code93: return BarcodeCategory.oneDimensional
-        case .code39: return BarcodeCategory.oneDimensional
-        case .upce: return BarcodeCategory.oneDimensional
-        case .upca: return BarcodeCategory.oneDimensional
-        case .ean13: return BarcodeCategory.oneDimensional
-        case .ean8: return BarcodeCategory.oneDimensional
-        case .itf: return BarcodeCategory.oneDimensional
-        case .pdf417: return BarcodeCategory.oneDimensional
-        case .qr: return BarcodeCategory.twoDimensional
         }
     }
 }

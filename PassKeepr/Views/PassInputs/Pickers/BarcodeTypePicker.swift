@@ -28,7 +28,7 @@ struct BarcodeTypePicker: View {
                         category = type
                     } label: {
                         HStack {
-                            Text(type.description)
+                            Text(type.localizedName)
                             if type == BarcodeCategory.none {
                                 Image(systemName: "rectangle.portrait.on.rectangle.portrait.angled")
                             } else if type == BarcodeCategory.twoDimensional {
@@ -41,7 +41,7 @@ struct BarcodeTypePicker: View {
                 }
             } label: {
                 HStack(spacing: 4) {
-                    Text(category.description)
+                    Text(category.localizedName)
                         .lineLimit(1)
                     if category == BarcodeCategory.none {
                         Image(systemName: "rectangle.portrait.on.rectangle.portrait.angled")

@@ -21,7 +21,7 @@ struct WifiQrCode: View {
                 Spacer()
                 Picker("Security", selection: $passObject.wifiSecurity) {
                     ForEach(WifiSecurity.allCases, id: \.self) { type in
-                        Text(type.displayName).tag(type)
+                        Text(type.localizedName).tag(type)
                     }
                 }
                 .accentColor(.secondary)

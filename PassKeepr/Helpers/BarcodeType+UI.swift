@@ -1,6 +1,21 @@
 import PassKeeprCore
 import SwiftUI
 
+// Groups barcode types for the barcode type picker menu.
+enum BarcodeCategory: CaseIterable {
+    case none
+    case oneDimensional
+    case twoDimensional
+
+    var localizedName: String {
+        switch self {
+        case .none: String(localized: "None")
+        case .oneDimensional: String(localized: "1D Barcode")
+        case .twoDimensional: String(localized: "2D Barcode")
+        }
+    }
+}
+
 extension BarcodeType {
     func info() -> String {
         switch self {
@@ -37,6 +52,14 @@ extension BarcodeType {
         case .upce, .upca, .ean13, .ean8, .itf:
             // Not .numberPad: in some locales that shows non-ASCII numerals (e.g. Arabic-Indic), which can't be encoded.
             return .asciiCapableNumberPad
+        }
+    }
+
+    func toBarcodeCategory() -> BarcodeCategory {
+        switch self {
+        case .none: .none
+        case .qr: .twoDimensional
+        case .code128, .code93, .code39, .upce, .upca, .ean13, .ean8, .itf, .pdf417: .oneDimensional
         }
     }
 }

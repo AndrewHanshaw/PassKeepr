@@ -212,7 +212,7 @@ struct CustomizeIconImage: View {
         VStack(spacing: 20) {
             Picker("Icon type", selection: $tempIconType) {
                 ForEach(ImageType.allCases.filter { $0 != .none }, id: \.self) { type in
-                    Text(String(describing: type))
+                    Text(type.localizedName)
                 }
             }
             .pickerStyle(.segmented)
