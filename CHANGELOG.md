@@ -1,3 +1,23 @@
+## [1.08] - 2026-12-02
+
+### Added
+- Support for EAN-8 and ITF barcodes.
+- Support for scanning PDF417 barcodes with the camera.
+- Clearer error messages when the signing server is rate limiting requests or a pass can't be saved for upload.
+
+### Fixed
+- Bug where only the first change made to a new pass was saved. later edits made before closing the editor are now kept.
+- Wi-Fi QR codes containing escaped semicolons are now parsed correctly.
+- Chosen colors are now saved accurately instead of drifting slightly due to rounding.
+- Keyboard type for barcode fields now matches the selected barcode type (e.g. numeric for numeric-only formats).
+- Shadow colors on very dark or very light passes.
+- Passes with more than ten location alerts now generate with only the first ten (the Wallet limit).
+
+### Changed
+- Improved scrolling and responsiveness of the pass gallery, especially with passes that use background, strip, or logo images and barcodes.
+- Updated the app accent color to a brighter green.
+
+
 ## [1.07] - 2026-10-21
 
 ### Added
