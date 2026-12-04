@@ -1,3 +1,9 @@
+## [1.08.1] - 2026-12-04
+
+### Fixed
+- Bug that prevented alerts from appearing when signing a pass failed
+
+
 ## [1.08] - 2026-12-02
 
 ### Added
