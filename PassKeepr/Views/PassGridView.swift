@@ -253,11 +253,11 @@ struct PassGridView: View {
                 }
             }
             .onChange(of: passSigner.uploadError) { _, newValue in
-                guard let error = newValue else { return }
-                if signingPassID != nil {
+                // passSigner is shared with EditPass, so only consume errors from a share started here
+                if let error = newValue, signingPassID != nil {
                     presentShareError(error.localizedMessage)
+                    passSigner.uploadError = nil
                 }
-                passSigner.uploadError = nil
             }
         } // ZStack
         .onGeometryChange(for: CGSize.self) { proxy in
